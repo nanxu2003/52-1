@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FINTANK NETWORK LIMITED | 五金建材貿易</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            dark: '#1c1917',      // 炭黑
+                            deep: '#131110',
+                            primary: '#b45309',
+                            amber: '#d97706',
+                            accent: '#d4a373',     // 銅金
+                            gold: '#e7c896',
+                            light: '#faf7f2'
+                        }
+                    },
+                    fontFamily: {
+                        display: ['"Noto Serif TC"', 'serif'],
+                        sans: ['"Noto Sans TC"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        .glass-nav {
+            background: rgba(19, 17, 16, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(212, 163, 115, 0.25);
+        }
+
+        .hero-bg {
+            background-image: linear-gradient(rgba(19, 17, 16, 0.88), rgba(19, 17, 16, 0.72)), url('https://picsum.photos/id/218/1920/1080');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(180, 83, 9, 0.3);
+        }
+
+        .steel-bg {
+            background-image: linear-gradient(rgba(19, 17, 16, 0.96), rgba(19, 17, 16, 0.93)),
+                linear-gradient(45deg, rgba(212, 163, 115, 0.06) 25%, transparent 25%, transparent 75%, rgba(212, 163, 115, 0.06) 75%),
+                linear-gradient(45deg, rgba(212, 163, 115, 0.06) 25%, transparent 25%, transparent 75%, rgba(212, 163, 115, 0.06) 75%);
+            background-size: 100% 100%, 60px 60px, 60px 60px;
+            background-position: 0 0, 0 0, 30px 30px;
+        }
+
+        .serif-title { font-family: 'Noto Serif TC', serif; }
+    </style>
+</head>
+<body class="bg-brand-light text-slate-700 antialiased overflow-x-hidden">
+
+    <!-- 頂部公告 -->
+    <div class="bg-brand-deep text-amber-200 text-xs py-2 px-4">
+        <div class="container mx-auto flex justify-between items-center">
+            <span><i class="fas fa-hard-hat mr-2"></i>2026 年度建材價格目錄現已發佈，歡迎索取。</span>
+            <span class="hidden md:block">工程採購熱線：71581533</span>
+        </div>
+    </div>
+
+    <!-- 導航 -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-5">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 bg-gradient-to-br from-brand-primary to-brand-accent rounded-xl flex items-center justify-center text-white text-xl shadow-lg shadow-amber-500/40">
+                    <i class="fas fa-helmet-safety"></i>
+                </div>
+                <div class="text-white">
+                    <h1 class="font-bold text-lg leading-tight font-display">FINTANK NETWORK</h1>
+                    <p class="text-[10px] tracking-[0.3em] text-amber-200 uppercase">Hardware &amp; Building Materials</p>
+                </div>
+            </div>
+
+            <div class="hidden md:flex space-x-8 text-white text-sm font-medium">
+                <a href="#home" class="hover:text-amber-200 transition">首頁</a>
+                <a href="#about" class="hover:text-amber-200 transition">關於我們</a>
+                <a href="#products" class="hover:text-amber-200 transition">產品目錄</a>
+                <a href="#strength" class="hover:text-amber-200 transition">核心優勢</a>
+                <a href="#contact" class="hover:text-amber-200 transition">聯絡我們</a>
+            </div>
+
+            <a href="#contact" class="hidden md:inline-block px-6 py-2.5 bg-gradient-to-r from-brand-primary to-brand-accent text-white font-bold rounded-full hover:opacity-90 transition duration-300 text-sm shadow-lg shadow-amber-500/30">
+                查閱目錄
+            </a>
+
+            <button class="md:hidden text-white text-2xl"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header id="home" class="hero-bg min-h-screen flex items-center relative overflow-hidden">
+        <div class="container mx-auto px-6 grid md:grid-cols-2 gap-12 items-center mt-16">
+            <div class="text-white">
+                <span class="inline-block py-1 px-4 bg-amber-400/15 border border-amber-400/50 rounded-full text-amber-200 text-sm mb-6 tracking-widest reveal">BUILD STRONG · TRADE GLOBAL</span>
+                <h2 class="text-4xl md:text-6xl font-black mb-6 leading-tight font-display reveal" style="transition-delay: 100ms;">
+                    築穩根基，<br><span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-accent to-brand-gold">成就廣廈</span>
+                </h2>
+                <p class="text-lg text-gray-200 mb-10 leading-relaxed reveal" style="transition-delay: 200ms;">
+                    FINTANK NETWORK LIMITED 是香港專業的五金建材貿易公司，代理全球優質鋼材、瓷磚、門窗及裝飾材料，服務港澳及東南亞逾千個工程項目。
+                </p>
+                <div class="flex flex-col md:flex-row gap-4 reveal" style="transition-delay: 300ms;">
+                    <a href="#products" class="px-8 py-4 bg-gradient-to-r from-brand-primary to-brand-accent text-white font-bold rounded-lg hover:opacity-90 transition shadow-lg shadow-amber-500/30">
+                        瀏覽產品目錄 <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                    <a href="#contact" class="px-8 py-4 bg-white/10 backdrop-blur-md border border-white/20 rounded-lg font-bold hover:bg-white/20 transition">
+                        工程報價諮詢
+                    </a>
+                </div>
+            </div>
+            <div class="hidden md:block reveal" style="transition-delay: 200ms;">
+                <div class="bg-white/5 backdrop-blur-lg border border-white/10 rounded-2xl p-8 shadow-2xl">
+                    <div class="flex items-center justify-between mb-6">
+                        <h4 class="font-bold text-white"><i class="fas fa-boxes-stacked text-amber-300 mr-2"></i>本月熱銷建材</h4>
+                        <span class="text-xs text-amber-300 px-3 py-1 bg-amber-400/10 rounded-full">TOP 3</span>
+                    </div>
+                    <div class="space-y-3">
+                        <div class="flex items-center gap-4 bg-white/5 rounded-xl p-4">
+                            <i class="fas fa-trowel-bricks text-xl text-amber-300"></i>
+                            <div class="flex-1">
+                                <p class="text-sm font-bold text-white">西班牙進口瓷磚</p>
+                                <p class="text-xs text-gray-200">防滑耐磨 · 12 種花色現貨</p>
+                            </div>
+                            <span class="text-xs text-amber-300 font-bold">HK$128/㎡</span>
+                        </div>
+                        <div class="flex items-center gap-4 bg-white/5 rounded-xl p-4">
+                            <i class="fas fa-bars-staggered text-xl text-amber-300"></i>
+                            <div class="flex-1">
+                                <p class="text-sm font-bold text-white">S355 結構鋼材</p>
+                                <p class="text-xs text-gray-200">CE 認證 · 可切割定尺交貨</p>
+                            </div>
+                            <span class="text-xs text-amber-300 font-bold">HK$6,800/噸</span>
+                        </div>
+                        <div class="flex items-center gap-4 bg-white/5 rounded-xl p-4">
+                            <i class="fas fa-door-open text-xl text-amber-300"></i>
+                            <div class="flex-1">
+                                <p class="text-sm font-bold text-white">鋁合金節能門窗</p>
+                                <p class="text-xs text-gray-200">隔音隔熱 · 十年質保</p>
+                            </div>
+                            <span class="text-xs text-amber-300 font-bold">HK$1,880/套</span>
+                        </div>
+                    </div>
+                    <p class="text-xs text-gray-200 mt-5"><i class="fas fa-truck text-amber-300 mr-1"></i>全港 48 小時送達，工程項目另設專車配送</p>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce text-white/50">
+            <i class="fas fa-chevron-down text-2xl"></i>
+        </div>
+    </header>
+
+    <!-- 數據統計 -->
+    <section class="py-10 bg-white relative -mt-10 z-20 shadow-xl rounded-t-3xl mx-4 md:mx-10">
+        <div class="container mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            <div class="reveal">
+                <div class="font-display text-4xl font-bold text-brand-primary mb-2 counter" data-target="2500">0</div>
+                <div class="text-gray-500 text-sm">+ 建材品類庫存</div>
+            </div>
+            <div class="reveal" style="transition-delay: 100ms;">
+                <div class="font-display text-4xl font-bold text-brand-accent mb-2 counter" data-target="1200">0</div>
+                <div class="text-gray-500 text-sm">+ 服務工程項目</div>
+            </div>
+            <div class="reveal" style="transition-delay: 200ms;">
+                <div class="font-display text-4xl font-bold text-brand-primary mb-2 counter" data-target="40">0</div>
+                <div class="text-gray-500 text-sm">個國際品牌代理</div>
+            </div>
+            <div class="reveal" style="transition-delay: 300ms;">
+                <div class="font-display text-4xl font-bold text-brand-accent mb-2 counter" data-target="15">0</div>
+                <div class="text-gray-500 text-sm">萬呎自置倉庫</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 關於我們 -->
+    <section id="about" class="py-20 bg-brand-light">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center gap-16">
+                <div class="lg:w-1/2 relative reveal">
+                    <img src="https://picsum.photos/id/491/800/600" alt="建材倉庫" class="rounded-2xl shadow-2xl z-10 relative">
+                    <div class="absolute -bottom-8 -right-8 bg-gradient-to-br from-brand-primary to-brand-accent text-white px-8 py-6 rounded-2xl shadow-xl">
+                        <p class="font-display font-bold text-3xl">22</p>
+                        <p class="text-sm text-amber-100">年建材貿易經驗</p>
+                    </div>
+                </div>
+                <div class="lg:w-1/2 reveal">
+                    <h3 class="text-brand-accent font-bold tracking-[0.3em] uppercase mb-3">關於FINTANK NETWORK LIMITED</h3>
+                    <h2 class="text-3xl md:text-4xl font-bold text-brand-dark mb-6 leading-snug serif-title">一磚一瓦，<br>皆見匠心與信譽</h2>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        FINTANK NETWORK LIMITED 創立於 2004 年，總部設於 Rm 1316 HOLLYWOOD PLZ 610 NATHAN RD 香港葵涌，是港澳地區具規模的五金建材分銷商之一。
+                    </p>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        我們直接與意大利、西班牙、德國及內地大型廠家簽訂代理協議，去除中間環節，為承建商、設計師及業主提供最具競爭力的價格，並以 15 萬呎倉儲物流網絡保證供貨穩定。
+                    </p>
+                    <div class="grid grid-cols-2 gap-4 mb-8">
+                        <div class="flex items-center"><i class="fas fa-certificate text-brand-accent mr-2"></i> ISO 9001 認證</div>
+                        <div class="flex items-center"><i class="fas fa-certificate text-brand-accent mr-2"></i> CE / 防火認證</div>
+                        <div class="flex items-center"><i class="fas fa-certificate text-brand-accent mr-2"></i> 建造業註冊分銷商</div>
+                        <div class="flex items-center"><i class="fas fa-certificate text-brand-accent mr-2"></i> 綠色建材夥伴</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 產品目錄 -->
+    <section id="products" class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <span class="text-brand-accent font-bold tracking-[0.3em]">PRODUCT CATALOG</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-brand-dark mt-3 mb-4 serif-title">六大產品系列</h2>
+                <p class="text-gray-500 max-w-xl mx-auto">從結構到飾面，一站滿足工程與家裝所需。</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="card-hover p-8 bg-brand-light rounded-2xl border border-gray-100 transition-all duration-300 reveal">
+                    <div class="w-14 h-14 bg-amber-100 text-brand-primary rounded-xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-bars-staggered"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">鋼材與結構</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-4">
+                        工字鋼、H 型鋼、鋼筋及鋼板，多規格現貨，可代客切割加工。
+                    </p>
+                    <a href="#contact" class="text-brand-primary text-sm font-semibold hover:underline">了解更多 &rarr;</a>
+                </div>
+
+                <div class="card-hover p-8 bg-brand-light rounded-2xl border border-gray-100 transition-all duration-300 reveal" style="transition-delay: 100ms;">
+                    <div class="w-14 h-14 bg-amber-100 text-brand-primary rounded-xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-trowel-bricks"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">瓷磚與石材</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-4">
+                        意大利進口瓷磚、天然大理石及人造石，過千款花色陳列。
+                    </p>
+                    <a href="#contact" class="text-brand-primary text-sm font-semibold hover:underline">了解更多 &rarr;</a>
+                </div>
+
+                <div class="card-hover p-8 bg-brand-light rounded-2xl border border-gray-100 transition-all duration-300 reveal" style="transition-delay: 200ms;">
+                    <div class="w-14 h-14 bg-amber-100 text-brand-primary rounded-xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-door-open"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">門窗與幕牆</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-4">
+                        鋁合金門窗、防火門及玻璃幕牆系統，附耐火測試報告。
+                    </p>
+                    <a href="#contact" class="text-brand-primary text-sm font-semibold hover:underline">了解更多 &rarr;</a>
+                </div>
+
+                <div class="card-hover p-8 bg-brand-light rounded-2xl border border-gray-100 transition-all duration-300 reveal">
+                    <div class="w-14 h-14 bg-amber-100 text-brand-primary rounded-xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-droplet"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">防水與塗料</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-4">
+                        防水塗膜、內外牆塗料及地坪系統，環保認證安全可靠。
+                    </p>
+                    <a href="#contact" class="text-brand-primary text-sm font-semibold hover:underline">了解更多 &rarr;</a>
+                </div>
+
+                <div class="card-hover p-8 bg-brand-light rounded-2xl border border-gray-100 transition-all duration-300 reveal" style="transition-delay: 100ms;">
+                    <div class="w-14 h-14 bg-amber-100 text-brand-primary rounded-xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-plug"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">電氣五金</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed mb-4">
+                        開關面板、照明燈具、線槽及緊固件，BS 標準全線產品。
+                    </p>
+                    <a href="#contact" class="text-brand-primary text-sm font-semibold hover:underline">了解更多 &rarr;</a>
+                </div>
+
+                <div class="card-hover p-8 bg-brand-dark rounded-2xl transition-all duration-300 reveal text-white" style="transition-delay: 200ms;">
+                    <div class="w-14 h-14 bg-amber-400/20 text-amber-300 rounded-xl flex items-center justify-center text-2xl mb-6">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">環保綠建材</h3>
+                    <p class="text-gray-200 text-sm leading-relaxed mb-4">
+                        再生木塑、竹纖維板及低甲醛板材，助力項目取得綠建環評認證。
+                    </p>
+                    <a href="#contact" class="text-amber-300 text-sm font-semibold hover:underline">查詢綠建方案 &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 核心優勢 -->
+    <section id="strength" class="py-20 steel-bg text-white relative">
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <span class="text-amber-300 font-bold tracking-[0.3em]">CORE STRENGTHS</span>
+                <h2 class="text-3xl md:text-4xl font-bold mt-3 mb-4 serif-title">四大供應優勢</h2>
+                <p class="text-gray-300 max-w-xl mx-auto">讓每一個工程項目，都能準時、足量、省心。</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="p-8 bg-white/5 border border-white/10 rounded-2xl text-center reveal">
+                    <div class="w-16 h-16 bg-amber-400/15 text-amber-300 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-5">
+                        <i class="fas fa-warehouse"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-3">現貨充足</h4>
+                    <p class="text-gray-200 text-sm">15 萬呎倉庫常備庫存，急單即日發貨</p>
+                </div>
+                <div class="p-8 bg-white/5 border border-white/10 rounded-2xl text-center reveal" style="transition-delay: 100ms;">
+                    <div class="w-16 h-16 bg-amber-400/15 text-amber-300 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-5">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-3">廠家直供</h4>
+                    <p class="text-gray-200 text-sm">40+ 品牌獨家代理，價格具競爭力</p>
+                </div>
+                <div class="p-8 bg-white/5 border border-white/10 rounded-2xl text-center reveal" style="transition-delay: 200ms;">
+                    <div class="w-16 h-16 bg-amber-400/15 text-amber-300 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-5">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-3">品質抽檢</h4>
+                    <p class="text-gray-200 text-sm">入庫前批次抽檢，報告隨貨附送</p>
+                </div>
+                <div class="p-8 bg-white/5 border border-white/10 rounded-2xl text-center reveal" style="transition-delay: 300ms;">
+                    <div class="w-16 h-16 bg-amber-400/15 text-amber-300 rounded-2xl flex items-center justify-center text-3xl mx-auto mb-5">
+                        <i class="fas fa-credit-card"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-3">靈活帳期</h4>
+                    <p class="text-gray-200 text-sm">工程客戶專享 60 天月結帳期服務</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 流程 -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl font-bold text-brand-dark serif-title">採購合作流程</h2>
+                <p class="text-gray-500 mt-2">簡單四步，快速啟動您的項目供應</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 relative">
+                <div class="hidden md:block absolute top-12 left-[10%] right-[10%] h-0.5 bg-amber-200"></div>
+
+                <div class="text-center reveal">
+                    <div class="w-24 h-24 bg-brand-light mx-auto rounded-full flex items-center justify-center border-4 border-brand-primary shadow-lg mb-6">
+                        <i class="fas fa-file-import text-3xl text-brand-primary"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2">1. 提交需求</h4>
+                    <p class="text-gray-500 text-sm px-4">提供物料清單或圖紙。</p>
+                </div>
+
+                <div class="text-center reveal" style="transition-delay: 100ms;">
+                    <div class="w-24 h-24 bg-brand-light mx-auto rounded-full flex items-center justify-center border-4 border-brand-primary shadow-lg mb-6">
+                        <i class="fas fa-calculator text-3xl text-brand-primary"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2">2. 快速報價</h4>
+                    <p class="text-gray-500 text-sm px-4">24 小時內出具明細報價。</p>
+                </div>
+
+                <div class="text-center reveal" style="transition-delay: 200ms;">
+                    <div class="w-24 h-24 bg-brand-light mx-auto rounded-full flex items-center justify-center border-4 border-brand-primary shadow-lg mb-6">
+                        <i class="fas fa-truck-ramp-box text-3xl text-brand-primary"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2">3. 配送交付</h4>
+                    <p class="text-gray-500 text-sm px-4">專車配送，現場點交。</p>
+                </div>
+
+                <div class="text-center reveal" style="transition-delay: 300ms;">
+                    <div class="w-24 h-24 bg-brand-deep mx-auto rounded-full flex items-center justify-center border-4 border-brand-accent shadow-lg mb-6">
+                        <i class="fas fa-arrows-rotate text-3xl text-brand-accent"></i>
+                    </div>
+                    <h4 class="font-bold text-lg mb-2">4. 售後跟進</h4>
+                    <p class="text-gray-500 text-sm px-4">退換貨及補貨快速處理。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 客戶評價 -->
+    <section class="py-20 bg-brand-light">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <span class="text-brand-accent font-bold tracking-[0.3em]">TESTIMONIALS</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-brand-dark mt-3 mb-4 serif-title">客戶信賴之選</h2>
+                <p class="text-gray-500 max-w-xl mx-auto">來自工程業界夥伴的真實口碑。</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="p-8 bg-white rounded-2xl shadow-lg border border-gray-100 reveal">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-amber-100 text-brand-primary rounded-full flex items-center justify-center text-xl font-bold mr-4">張</div>
+                        <div><p class="font-bold text-gray-800">張總工程</p><p class="text-xs text-gray-500">新輝建造 · 香港</p></div>
+                    </div>
+                    <p class="text-gray-600 text-sm leading-relaxed italic">「合作 8 年，每次急單都能準時到貨，鋼材品質穩定，是我最信賴的建材供應商。」</p>
+                    <div class="mt-4 text-amber-400 text-sm">★★★★★</div>
+                </div>
+                <div class="p-8 bg-white rounded-2xl shadow-lg border border-gray-100 reveal" style="transition-delay: 100ms;">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-amber-100 text-brand-primary rounded-full flex items-center justify-center text-xl font-bold mr-4">K</div>
+                        <div><p class="font-bold text-gray-800">K. Tanaka</p><p class="text-xs text-gray-500">日本設計事務所</p></div>
+                    </div>
+                    <p class="text-gray-600 text-sm leading-relaxed italic">「意大利瓷磚花色選擇豐富，品質報告齊全，幫我們多個高端住宅項目順利過關。」</p>
+                    <div class="mt-4 text-amber-400 text-sm">★★★★★</div>
+                </div>
+                <div class="p-8 bg-white rounded-2xl shadow-lg border border-gray-100 reveal" style="transition-delay: 200ms;">
+                    <div class="flex items-center mb-4">
+                        <div class="w-12 h-12 bg-amber-100 text-brand-primary rounded-full flex items-center justify-center text-xl font-bold mr-4">黃</div>
+                        <div><p class="font-bold text-gray-800">黃建築師</p><p class="text-xs text-gray-500">綠建設計集團 · 澳門</p></div>
+                    </div>
+                    <p class="text-gray-600 text-sm leading-relaxed italic">「環保綠建材方案幫我們取得 BEAM Plus 認證加分，專業技術支援令人印象深刻。」</p>
+                    <div class="mt-4 text-amber-400 text-sm">★★★★★</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 項目支援 -->
+    <section class="py-20 bg-white">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <span class="text-brand-accent font-bold tracking-[0.3em]">PROJECT SUPPORT</span>
+                <h2 class="text-3xl md:text-4xl font-bold text-brand-dark mt-3 mb-4 serif-title">工程項目全方位支援</h2>
+                <p class="text-gray-500 max-w-xl mx-auto">從選材到交付，全程專業團隊護航。</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                <div class="text-center p-6 rounded-2xl border border-amber-100 bg-amber-50/50 reveal">
+                    <div class="w-14 h-14 bg-amber-100 text-brand-primary rounded-xl flex items-center justify-center text-2xl mx-auto mb-4"><i class="fas fa-ruler-combined"></i></div>
+                    <h4 class="font-bold text-gray-800 mb-2">免費選材顧問</h4>
+                    <p class="text-gray-500 text-sm">專業團隊按圖紙提供選材建議</p>
+                </div>
+                <div class="text-center p-6 rounded-2xl border border-amber-100 bg-amber-50/50 reveal" style="transition-delay: 100ms;">
+                    <div class="w-14 h-14 bg-amber-100 text-brand-primary rounded-xl flex items-center justify-center text-2xl mx-auto mb-4"><i class="fas fa-van-truck"></i></div>
+                    <h4 class="font-bold text-gray-800 mb-2">工地直送</h4>
+                    <p class="text-gray-500 text-sm">專車配送到工地，卸貨就位一條龍</p>
+                </div>
+                <div class="text-center p-6 rounded-2xl border border-amber-100 bg-amber-50/50 reveal" style="transition-delay: 200ms;">
+                    <div class="w-14 h-14 bg-amber-100 text-brand-primary rounded-xl flex items-center justify-center text-2xl mx-auto mb-4"><i class="fas fa-clipboard-check"></i></div>
+                    <h4 class="font-bold text-gray-800 mb-2">品質保證</h4>
+                    <p class="text-gray-500 text-sm">每批次附檢驗報告，可追溯來源</p>
+                </div>
+                <div class="text-center p-6 rounded-2xl border border-amber-100 bg-amber-50/50 reveal" style="transition-delay: 300ms;">
+                    <div class="w-14 h-14 bg-amber-100 text-brand-primary rounded-xl flex items-center justify-center text-2xl mx-auto mb-4"><i class="fas fa-file-invoice"></i></div>
+                    <h4 class="font-bold text-gray-800 mb-2">月結帳期</h4>
+                    <p class="text-gray-500 text-sm">工程客戶享 60 天靈活帳期</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="py-20 bg-gradient-to-r from-brand-deep to-brand-dark relative overflow-hidden">
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(circle at 30% 40%, #d4a373 2px, transparent 2px); background-size: 30px 30px;"></div>
+        <div class="container mx-auto px-6 text-center relative z-10 text-white">
+            <h2 class="text-3xl md:text-4xl font-bold mb-6 serif-title">為您的工程，配備最穩的供應鏈</h2>
+            <p class="text-xl text-gray-100 mb-10">上傳物料清單，專業採購團隊 24 小時內回覆報價。</p>
+            <a href="#contact" class="inline-block px-10 py-4 bg-gradient-to-r from-brand-primary to-brand-accent text-white font-bold rounded-full shadow-xl hover:opacity-90 transform hover:scale-105 transition duration-300">
+                免費工程報價
+            </a>
+        </div>
+    </section>
+
+    <!-- 頁腳 -->
+    <footer id="contact" class="bg-brand-deep text-gray-200 pt-20 pb-10">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <div>
+                    <h3 class="font-bold text-white text-2xl mb-6 font-display">FINTANK NETWORK LIMITED</h3>
+                    <p class="mb-6 text-sm leading-relaxed">
+                        FINTANK NETWORK LIMITED，以優質建材與真誠服務，與您共建美好城市。
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-brand-accent hover:text-white transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-brand-accent hover:text-white transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-brand-accent hover:text-white transition"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-6">快速連結</h4>
+                    <ul class="space-y-3 text-sm">
+                        <li><a href="#home" class="hover:text-amber-300 transition">首頁</a></li>
+                        <li><a href="#about" class="hover:text-amber-300 transition">關於我們</a></li>
+                        <li><a href="#products" class="hover:text-amber-300 transition">產品目錄</a></li>
+                        <li><a href="#strength" class="hover:text-amber-300 transition">核心優勢</a></li>
+                        <li><a href="#" class="hover:text-amber-300 transition">下載目錄</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-6">聯絡方式</h4>
+                    <ul class="space-y-4 text-sm">
+                        <li class="flex items-start">
+                            <i class="fas fa-map-marker-alt mt-1 mr-3 text-amber-300"></i>
+                            <span>Rm 1316 HOLLYWOOD PLZ 610 NATHAN RD</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-envelope mr-3 text-amber-300"></i>
+                            <a href="mailto:contact@fintanknetwork.com" class="hover:text-white transition">contact@fintanknetwork.com</a>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-phone-alt mr-3 text-amber-300"></i>
+                            <a href="tel:71581533" class="hover:text-white transition text-lg font-bold">71581533</a>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-globe mr-3 text-amber-300"></i>
+                            <span>fintanknetwork.com</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold mb-6">索取目錄</h4>
+                    <form onsubmit="event.preventDefault(); alert('感謝您的查詢，建材顧問會於1個工作天內與您聯絡！');" class="space-y-3">
+                        <input type="text" placeholder="您的稱呼" class="w-full bg-white/5 border border-white/10 rounded py-3 px-4 text-white focus:ring-2 focus:ring-amber-300 outline-none text-sm">
+                        <input type="text" placeholder="公司及職位" class="w-full bg-white/5 border border-white/10 rounded py-3 px-4 text-white focus:ring-2 focus:ring-amber-300 outline-none text-sm">
+                        <textarea placeholder="需要的建材類型" rows="3" class="w-full bg-white/5 border border-white/10 rounded py-3 px-4 text-white focus:ring-2 focus:ring-amber-300 outline-none text-sm"></textarea>
+                        <button type="submit" class="w-full bg-gradient-to-r from-brand-primary to-brand-accent text-white font-bold py-3 rounded hover:opacity-90 transition">提交查詢</button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center text-xs">
+                <p>&copy; 2026 FINTANK NETWORK LIMITED 版權所有</p>
+                <div class="mt-4 md:mt-0 space-x-6">
+                    <a href="#" class="hover:text-amber-300">私隱政策</a>
+                    <a href="#" class="hover:text-amber-300">質量認證</a>
+                    <a href="#" class="hover:text-amber-300">條款及細則</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <a href="#home" id="backToTop" class="fixed bottom-8 right-8 bg-gradient-to-r from-brand-primary to-brand-accent text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg transform translate-y-20 transition-all duration-300 z-40 hover:opacity-90">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <script>
+        const navbar = document.getElementById('navbar');
+        const backToTop = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('glass-nav', 'py-2');
+                navbar.classList.remove('py-5');
+                backToTop.classList.remove('translate-y-20');
+            } else {
+                navbar.classList.remove('glass-nav', 'py-2');
+                navbar.classList.add('py-5');
+                backToTop.classList.add('translate-y-20');
+            }
+        });
+
+        const observerOptions = { threshold: 0.1, rootMargin: "0px 0px -50px 0px" };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    if (entry.target.querySelector('.counter') && !entry.target.dataset.counted) {
+                        startCounters(entry.target);
+                        entry.target.dataset.counted = true;
+                    }
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        function startCounters(section) {
+            const counters = section.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const duration = 2000;
+                const step = target / (duration / 16);
+                let current = 0;
+                const updateCounter = () => {
+                    current += step;
+                    if (current < target) {
+                        counter.innerText = Math.ceil(current);
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCounter();
+            });
+        }
+
+        document.querySelector('.fa-bars')?.parentElement?.addEventListener('click', () => {
+            alert('移動端菜單點擊 (此處可擴展側邊欄邏輯)');
+        });
+    </script>
+</body>
+</html>
